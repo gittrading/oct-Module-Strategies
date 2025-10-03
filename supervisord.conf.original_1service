@@ -1,0 +1,36 @@
+[supervisord]
+nodaemon=true
+
+[unix_http_server]
+file=/tmp/supervisor.sock  ; Ubicación del socket
+
+[supervisorctl]
+serverurl=unix:///tmp/supervisor.sock  ; o el puerto que uses
+
+[rpcinterface:supervisor]
+supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
+
+[program:coinfeed]
+command=python3 -u /app/CoinFeedBinanceV3.py --symbol BTCUSDT --interval 1m --limit 20
+autostart=true
+autorestart=true
+user=root
+stderr_logfile=/var/log/coinfeed.err.log
+stdout_logfile=/var/log/coinfeed.out.log
+
+[program:service_healthcheck]
+command=python3 -u /app/service_healthcheck.py
+autostart=true
+autorestart=true
+user=root
+stdout_logfile=/var/log/healthcheck.out.log
+stderr_logfile=/var/log/healthcheck.err.log
+
+
+[program:node_server]
+command=node /app/node_server.js
+autostart=true
+autorestart=true
+user=root
+stdout_logfile=/var/log/node_server.out.log
+stderr_logfile=/var/log/node_server.err.log

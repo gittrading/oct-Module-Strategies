@@ -1,0 +1,41 @@
+services:
+  syncdata:
+    build: .
+    container_name: trading-module-syncdata-binance
+    environment:
+      # KAFKA SETTINGS
+      - COUNTRY_ID=MEX
+      - ENVIRONMENT=SAND
+      # DOCKER SETTINGS
+      - DOCKER_ID=1
+      - DOCKER_NAME=trading-module-syncdata-binance
+      - DOCKER_KAFKA_TOPIC=monitor_syncdata
+      - DOCKER_KAKFA_SERVER=198.71.63.235:9092
+      # - DOCKER_SOCKETIO_GATEWAY=https://trading.mm4.me:3010
+      # BROKER SETTINGS
+      - BROKER_NAME=BINANCE
+      - BROKER_SCRIPT=5_sync_data.v9
+      # - API_KEY=your_api_key_here
+      # - API_SECRET=your_api_secret_here
+      # - SYMBOL_LIST=BTCUSDT
+      # - SYMBOL_LIST_DESCRIPTION=very_high_volume
+      # - SYMBOL_MULTIPLE_SERVICES_TIMELIST=1m
+      # NOTIFIER SETTINGS
+      - TELEGRAM_TOKEN=8190658612:AAE8_R-gcnaSwm9ZirctBUH-N3thSnbYgcU
+      - TELEGRAM_CHAT_ID=7282810578
+      - LIMIT=20
+      # POSTGRES SETTINGS
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASS=jkmy6m8mg3
+      - POSTGRES_DB=trading
+      - POSTGRES_HOST=198.71.63.235
+      - POSTGRES_PORT=5432
+      # FLIGH SERVER SETTINGS
+      - FLIGHT_SERVER_HOST=127.0.0.1
+      - FLIGHT_SERVER_PORT=8815
+
+    volumes:
+      # - ./:/app
+      - /etc/localtime:/etc/localtime:ro # Sync time with host
+      - /etc/timezone:/etc/timezone:ro # Sync timezone with host
+    restart: always

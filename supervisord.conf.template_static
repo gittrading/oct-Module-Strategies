@@ -1,0 +1,7 @@
+[program:service_healthcheck]
+command=python3 -u /app/service_healthcheck.v1.py
+autostart=true
+autorestart=true
+user=root
+stdout_logfile=/var/log/healthcheck.out.log
+stderr_logfile=/var/log/healthcheck.err.log
